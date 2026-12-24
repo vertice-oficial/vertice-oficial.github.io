@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vértice Audiovisual</title>
+<meta name="description" content="Fotografia, vídeo e drone para casamentos, 15 anos, festas, empresas e marcas.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px max(5vw,16px);background:rgba(11,11,12,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--au2);text-decoration:none}
+.brand .logo{height:40px;width:auto;display:block;filter:drop-shadow(0 1px 6px rgba(201,165,76,.25))}.mono{width:38px;height:38px;border:1.5px solid var(--au);border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700}
+nav.top .lk{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;align-items:center}
+nav.top .lk a{color:var(--ink);text-decoration:none;padding:10px 10px;border-radius:8px;font-size:15px}
+nav.top .lk a:hover{color:var(--au2)}
+nav.top .lk a.in{border:1px solid var(--au);color:var(--au2);margin-left:6px}
+body.app-on nav.top .lk a.s{display:none}
+</style>
+<nav class="top" aria-label="Principal">
+  <a class="brand" href="#inicio"><img class="logo" src="img/vertice-emblema.png" alt="" width="45" height="40">Vértice</a>
+  <div class="lk">
+    <a class="s" href="#sobre">Sobre</a><a class="s" href="#empresas">Empresas</a><a class="s" href="#portfolio">Portfólio</a><a class="s" href="#servicos">Serviços</a><a class="s" href="#pacotes">Pacotes</a><a class="s" href="#avaliacoes">Avaliações</a><a class="s" href="#orcamento">Orçamento</a><a class="s" href="#contato">Contato</a>
+  </div>
+</nav>
+
+<div id="site">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:min(78vh,700px);background:radial-gradient(ellipse at 75% 45%,#2a2110 0,transparent 60%)}
+.hero h1{font-size:clamp(34px,5vw,56px)}.hero h1 em{font-style:normal;color:var(--au2)}
+.hero p{font-size:17px;max-width:54ch;color:#d8d3c8}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;text-decoration:none;font-weight:700}
+.ap{width:100%;max-width:520px;aspect-ratio:1;margin:auto;display:block}
+.ap .bl{transform-origin:200px 200px;animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.ap{max-width:300px;order:-1}}
+.sec-h{font-size:clamp(26px,3.4vw,40px)}.sec-h em{font-style:normal;color:var(--au2)}
+.prov{display:inline-block;margin-top:6px;font-size:13px;color:#f0d08a;border:1px dashed #6b5420;border-radius:8px;padding:4px 10px}
+</style>
+<section class="band hero wrap" id="inicio">
+  <div>
+    <h1>Imagem e audiovisual para o <em>ponto alto</em> do seu evento e da sua marca.</h1>
+    <p>Fotografia, vídeo e drone para casamentos, 15 anos e festas, e para empresas de todos os tamanhos: fotos de posicionamento de marca, Reels e Stories, vídeo institucional e eventos corporativos.</p>
+    <div class="cta"><a class="gold" href="#orcamento" data-seg="evento">Orçamento para evento</a><a class="ghost" href="#empresas">Para empresas e marcas</a></div>
+  </div>
+  <svg class="ap" viewBox="0 0 400 400" aria-hidden="true">
+    <defs><radialGradient id="gl" cx=".4" cy=".35"><stop offset="0" stop-color="#3a2f17"/><stop offset="1" stop-color="#0b0b0c"/></radialGradient>
+    <linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dc9c"/><stop offset=".55" stop-color="#c9a54c"/><stop offset="1" stop-color="#7a5f22"/></linearGradient></defs>
+    <circle cx="200" cy="200" r="190" fill="none" stroke="url(#au)" stroke-width="6"/>
+    <circle cx="200" cy="200" r="172" fill="#121214" stroke="#2a2a2e" stroke-width="2"/>
+    <g class="bl" id="blades"></g>
+    <circle cx="200" cy="200" r="54" fill="url(#gl)" stroke="#c9a54c" stroke-width="1.5"/>
+    <circle cx="182" cy="182" r="12" fill="#f3efe6" opacity=".18"/>
+  </svg>
+</section>
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.ab .lead{font-size:18px;color:#d8d3c8;max-width:60ch}
+.vx{width:100%;max-width:380px;display:block;margin:auto}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.pts div{border-top:1px solid var(--au);padding-top:12px}.pts b{display:block;font-family:Cinzel,serif;color:var(--au2);font-size:17px;margin-bottom:4px}
+.pts p{margin:0;font-size:15px;color:#d8d3c8}
+.dif{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.dif div{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:16px}.dif b{display:block;color:var(--au2);margin-bottom:4px}.dif p{margin:0;font-size:14px;color:#d8d3c8}
+@media(max-width:860px){.ab{grid-template-columns:1fr}.vx{max-width:240px}.pts{grid-template-columns:1fr}.dif{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.dif{grid-template-columns:1fr}}
+</style>
+<section class="band" id="sobre" style="border-top:1px solid var(--ln)"><div class="wrap">
+  <div class="ab">
+    <svg class="vx" viewBox="0 0 300 260" aria-label="Duas linhas douradas, luz e ângulo, que se encontram no instante certo">
+      <defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5f22"/><stop offset="1" stop-color="#f1dc9c"/></linearGradient></defs>
+      <line x1="30" y1="24" x2="150" y2="220" stroke="url(#vg)" stroke-width="5" stroke-linecap="round"/>
+      <line x1="270" y1="24" x2="150" y2="220" stroke="url(#vg)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="150" cy="220" r="16" fill="#0b0b0c" stroke="#e8cf8a" stroke-width="2"/><circle cx="150" cy="220" r="6" fill="#e8cf8a"/>
+      <text x="30" y="14" fill="#a29d92" font-size="13" font-family="Manrope" text-anchor="middle">luz</text>
+      <text x="270" y="14" fill="#a29d92" font-size="13" font-family="Manrope" text-anchor="middle">ângulo</text>
+      <text x="150" y="254" fill="#e8cf8a" font-size="13" font-family="Cinzel" text-anchor="middle" letter-spacing="2">O INSTANTE</text>
+    </svg>
+    <div>
+      <h2 class="sec-h">Todo grande momento tem um <em>ponto exato</em>.</h2>
+      <p class="lead">Vértice é onde as linhas convergem: a luz, o ângulo e o instante certo. Fotografia e audiovisual para eventos e para marcas, de quem sabe onde apontar a câmera e sabe onde levar a história depois.</p>
+      <div class="pts">
+        <div><b>Você só vive o dia</b><p>Seja a festa ou a rotina da empresa, nossa equipe é discreta e está onde o momento acontece, sem você precisar pedir.</p></div>
+        <div><b>O que importa para você</b><p>Antes do evento, a gente entende quem são as pessoas, os detalhes e as surpresas que não podem faltar.</p></div>
+        <div><b>Sem surpresa no preço</b><p>Você monta o orçamento aqui mesmo e vê cada valor antes de falar com a gente.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="dif">
+    <div><b>Orçamento transparente</b><p>Pacote, deslocamento, horas e extras calculados na sua frente.</p></div>
+    <div><b>Foto, vídeo e drone</b><p>Uma equipe só, alinhada do briefing à entrega.</p></div>
+    <div><b>Prazo em contrato</b><p>Datas de entrega definidas antes do evento.</p></div>
+    <div><b>Atendimento próximo</b><p>Briefing antes do evento para entender o que não pode faltar.</p></div>
+  </div>
+</div></section>
+
+<style>
+.emp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.emp article{border:1px solid var(--ln);border-radius:16px;padding:22px;background:linear-gradient(180deg,#1b160d,var(--pn) 55%)}
+.emp h3{font-size:20px;color:var(--au2);margin-bottom:6px}.emp p{margin:0 0 10px;color:#d8d3c8}.emp ul{padding-left:18px;margin:0;color:#d8d3c8}.emp li{margin:4px 0}
+.ent{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.ent article{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:16px}.ent b{display:block;color:var(--au2);margin-bottom:4px}.ent p{margin:0;font-size:14px;color:#d8d3c8}
+.emp article[data-trk],.ent article[data-trk],.sv article[data-trk]{cursor:pointer;transition:border-color .15s,transform .15s}.emp article[data-trk]:hover,.ent article[data-trk]:hover{border-color:var(--au);transform:translateY(-2px)}
+.fmt{display:inline-block;font-size:12px;border:1px solid #6b5420;color:#f0d08a;border-radius:99px;padding:1px 8px;margin:0 4px 6px 0}
+@media(max-width:860px){.emp{grid-template-columns:1fr}.ent{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.ent{grid-template-columns:1fr}}
+</style>
+<section class="band" id="empresas" style="border-top:1px solid var(--ln)"><div class="wrap">
+  <h2 class="sec-h">Para quem está começando <em>e para quem já é referência</em></h2>
+  <p class="lead" style="color:#d8d3c8;max-width:64ch">Imagem e posicionamento. Produzimos fotos e vídeos que mostram quem é a sua marca, prontos para Instagram, site, LinkedIn e campanhas.</p>
+  <p style="margin:14px 0 0;color:var(--au2);font-weight:700;max-width:64ch">Aqui não tem pacote fechado. Mostramos o que a Vértice faz e montamos com você a produção que combina com o momento da sua marca.</p>
+  <div class="emp">
+    <article data-trk="emp-peq" tabindex="0" role="button" aria-label="Conteúdo para o dia a dia da marca: pedir orçamento"><h3>Conteúdo para o dia a dia da marca</h3><p>Para quem precisa aparecer sempre. Uma diária de captação vira conteúdo para semanas. Dá para fazer, por exemplo:</p><ul><li>Ensaio de marca com você e sua equipe</li><li>Fotos do espaço, dos produtos e do dia a dia</li><li>Reels e Stories editados</li><li>Opção de conteúdo todo mês, com calendário combinado</li></ul></article>
+    <article data-trk="emp-gde" tabindex="0" role="button" aria-label="Projetos maiores e campanhas: pedir orçamento"><h3>Projetos maiores e campanhas</h3><p>Para quando a produção pede cronograma, várias diárias e entregas definidas em contrato. Dá para fazer, por exemplo:</p><ul><li>Vídeo institucional e de cultura</li><li>Campanhas, lançamentos e eventos corporativos</li><li>Retratos de liderança e bancos de imagem da marca</li><li>Conteúdo em escala para várias áreas e unidades</li></ul></article>
+  </div>
+  <h3 style="margin:26px 0 0;font-size:18px;color:var(--ink)">O que fazemos: escolha o que faz sentido para você</h3>
+  <p class="small mut" style="margin:4px 0 0">Combine os serviços como quiser. O orçamento é montado sob medida, do tamanho da sua necessidade.</p>
+  <div class="ent">
+    <article data-trk="emp-marca" tabindex="0" role="button"><b>Fotos de posicionamento</b><p>Retrato profissional, equipe, bastidores e ambiente com a identidade da marca.</p></article>
+    <article data-trk="emp-reels" tabindex="0" role="button"><span class="fmt">9:16</span><b>Reels e Stories</b><p>Vídeos verticais editados, com corte dinâmico, para Instagram e TikTok.</p></article>
+    <article data-trk="emp-produto" tabindex="0" role="button"><b>Produto e cardápio</b><p>Fotos limpas para e-commerce, catálogo e delivery. Para restaurantes, bares, cafeterias, lojas e todo negócio que vende por cardápio ou catálogo.</p></article>
+    <article data-trk="emp-inst" tabindex="0" role="button"><span class="fmt">16:9</span><b>Vídeo institucional</b><p>História, cultura e processos para site, vendas e recrutamento.</p></article>
+    <article data-trk="emp-mensal" tabindex="0" role="button"><b>Conteúdo mensal</b><p>Diárias recorrentes, na frequência que a sua marca precisa, para manter o feed vivo o mês inteiro, sem correria.</p></article>
+    <article data-trk="emp-campanha" tabindex="0" role="button"><b>Campanhas e lançamentos</b><p>Foto e vídeo para anúncios, lançamentos e ações de marca.</p></article>
+  </div>
+  <div class="cta"><a class="gold" href="#orcamento" data-seg="empresa">Orçamento para empresa</a></div>
+</div></section>
+
+<style>
+.pfv{display:flex;flex-direction:column;gap:14px;margin-top:22px}.pfrow{display:flex;gap:14px}
+.pc{position:relative;margin:0;min-width:0;border-radius:16px;overflow:hidden;background:#000;border:1px solid #2c2618;cursor:pointer;transition:border-color .15s,transform .15s}.pc:hover,.pc:focus-visible{border-color:var(--au);outline:none}.pc:hover{transform:translateY(-2px)}
+.pcst{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.pcst::-webkit-scrollbar{display:none}
+.pcsl{position:relative;flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;overflow:hidden}.pcsl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pcfo .bgf{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(18px) brightness(.45)}.pcfo .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pcarr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid #6b5420;color:#f0d08a;font-size:22px;line-height:1;opacity:0;transition:opacity .15s;z-index:2}.pcarr.ant{left:10px}.pcarr.prx{right:10px}.pc:hover .pcarr,.pcarr:focus-visible{opacity:1}
+@media (hover:none){.pcarr{opacity:.85;width:38px;height:38px;font-size:19px}}
+.pcbts{position:absolute;top:12px;left:12px;right:60px;display:flex;flex-wrap:wrap;gap:8px}.pcbts button{display:inline-flex;gap:7px;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;background:rgba(0,0,0,.75);border:1px solid #6b5420;color:#f0d08a;font-size:13.5px;font-weight:700}.pcbts button:hover,.pcbts button:focus-visible{border-color:var(--au)}.pc.som .pcsom{background:rgba(29,24,16,.92);border-color:var(--au)}.pc.som{border-color:var(--au)}
+.pcdots{position:absolute;top:18px;right:14px;display:flex;gap:5px}.pcdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}.pcdots i.on{background:var(--au2)}
+.pc figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.9) 45%);pointer-events:none;display:flex;flex-direction:column;gap:2px}.pc figcaption b{display:block;font-family:Cinzel,serif;color:var(--au2);font-size:19px}.pc figcaption span{font-size:14px;color:#e8e2d6}
+.pcacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;pointer-events:auto}.pcacts button{flex:1 1 auto;min-height:40px;padding:0 12px;border-radius:10px;font-size:13.5px;font-weight:700}.pcacts .pforc{background:linear-gradient(180deg,#f1dc9c,#c9a54c);color:#1a1408;border:0}
+.pcbreve{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#3a2a16,#0b0b0c 70%)}.pcbreve span{margin-bottom:80px;padding:6px 14px;border-radius:99px;border:1px dashed #6b5420;color:#f0d08a;font-size:13px}.pc.breve{cursor:default}.pc.breve:hover{transform:none}
+#pfm{position:fixed;inset:0;z-index:92;background:#070708;display:flex;flex-direction:column}#pfm[hidden]{display:none}
+.pfmst{flex:1;min-height:0;position:relative;display:grid;place-items:center;padding:0 max(4vw,12px)}.pfmst video,.pfmst img{max-width:100%;max-height:calc(100vh - 150px);border-radius:12px;background:#000;object-fit:contain}.pfmst video:not(.vert){width:min(100%,calc((100vh - 150px)*16/9))}.pfmst .galsom{bottom:24px}
+#pfm .galp[hidden],#pfm .galn[hidden]{display:none}
+@media(max-width:760px){.pfv{flex-direction:row;flex-wrap:wrap;justify-content:center}.pfrow{display:contents}.pc.h{flex:1 1 100%!important}.pc.v{flex:1 1 40%!important;max-width:calc(50% - 7px)}
+.pc[data-pk="pf-showreel"]{order:1}.pc[data-pk="pf-casamentos"]{order:2}.pc[data-pk="pf-15anos"]{order:3}.pc[data-pk="pf-corporativo"]{order:4}.pc[data-pk="pf-drone"]{order:5}.pc[data-pk="pf-marcas"]{order:6}.pc[data-pk="pf-prewedding"]{order:7}.pc{aspect-ratio:auto!important;display:flex;flex-direction:column;background:#121214}.pcst{position:relative;inset:auto}.pc.h .pcst{aspect-ratio:16/9}.pc.v .pcst{aspect-ratio:9/16}.pcarr{top:calc(50% - 60px)}.pc figcaption{position:static;background:none;padding:10px 12px 12px}.pc figcaption b{font-size:16px}.pc figcaption span{font-size:12.5px}.pcbts{right:12px}.pcbts button{min-height:38px;padding:0 11px;font-size:12.5px}.pc.v .pcbts .tx{display:none}.pc.breve .pcbreve{position:relative;inset:auto;aspect-ratio:9/16}.pc.breve .pcbreve span{margin:0}}
+@media (prefers-reduced-motion:reduce){.pc{transition:none}}
+.pf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,230px);gap:12px;margin-top:22px}
+.pf figure{position:relative;margin:0;border-radius:14px;overflow:hidden;border:1px dashed #4a3e1f;background:#111}
+.pf figure.big{grid-column:span 2;grid-row:span 2}.pf figure.wide{grid-column:span 2}
+.pf figure[data-trk],.pk article[data-trk]{cursor:pointer;transition:border-color .15s,transform .15s}.pf figure[data-trk]:hover,.pk article[data-trk]:hover{border-color:var(--au);transform:translateY(-2px)}
+.pf svg{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
+.pf figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:14px}
+.pf figcaption b{display:block;font-family:Cinzel,serif;color:var(--au2);font-size:16px}
+.pf figure:has(.pfi){border-style:solid}.pf figure:has(.pfi) figcaption{background:linear-gradient(transparent,rgba(0,0,0,.9) 55%)}.pf .pfi{position:absolute;inset:0}.pf .pfplay{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.65);border:1.5px solid var(--au);color:#f0d08a;display:grid;place-items:center;font-size:20px;padding-left:4px;transition:transform .15s}.pf figure:hover .pfplay{transform:translate(-50%,-50%) scale(1.08)}.pf .pvf{position:absolute;top:10px;right:10px;font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.72);color:#f0d08a;border:1px solid #c9a54c}
+#gal{position:fixed;inset:0;z-index:90;background:#070708;display:none;flex-direction:column}#gal.on{display:flex}
+.galtop{display:flex;align-items:center;gap:12px;padding:12px max(4vw,14px);color:var(--au2)}.galtop b{font-family:Cinzel,serif;font-size:18px}.galtop span{color:#a29d92}.galx{margin-left:auto;min-width:44px;min-height:44px;padding:0 14px;font-size:16px;line-height:1;background:none;border:1px solid #444;border-radius:10px;color:#eee}
+.galtr{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}.galtr::-webkit-scrollbar{display:none}.galsl{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:grid;place-items:center;padding:0 max(4vw,10px)}.galsl img,.galsl video{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;border-radius:10px;background:#000}
+.galnav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:0 max(4vw,14px) 10px}.galalb,.galabas{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.galev{color:#d8d3c8;font-size:15px}
+.galalb button,.galabas button{min-height:38px;padding:0 14px;border-radius:99px;background:#141416;border:1px solid #3a3a3e;color:#d8d3c8;font-size:14px}.galalb button.on,.galabas button.on{background:#1d1810;border-color:var(--au);color:var(--au2)}
+.galcorpo{flex:1;display:flex;min-height:0;overflow:auto}.galcorpo>.galtr{flex:1}.galcorpo>.galsv{flex:1}.galcap{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:13px;padding:3px 12px;border-radius:99px;background:rgba(0,0,0,.7);color:#f0d08a}
+.galgrid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;padding:6px max(4vw,14px);overflow:auto;align-content:start}.galth{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid #333;background:#111;padding:0}.galth img{width:100%;height:100%;object-fit:cover;display:block}.galplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.7);border:1px solid var(--au);color:#f0d08a;display:grid;place-items:center;font-size:18px}.galthn{position:absolute;left:8px;bottom:8px;font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.7);color:#eee}.galvolta{min-height:44px;padding:0 14px;border-radius:10px;background:#18181a;border:1px solid #555;color:#eee}
+.galdup{flex:1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;padding:0 max(4vw,14px) 10px;align-items:start;align-content:start}.galdup.um{grid-template-columns:minmax(0,1fr)}
+.galcol h4{margin:0 0 8px;font-size:17px;color:var(--au2);font-family:Manrope,sans-serif}.galcol h4 span{font-size:13px;color:#a29d92;font-weight:400}
+.galsv{position:relative}.galsv video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:calc(100vh - 190px);border-radius:12px;background:#000;display:block}
+.galfotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;max-height:calc(100vh - 190px);overflow:auto}.galfotos button{padding:0;border:1px solid #333;border-radius:10px;overflow:hidden;background:#111;aspect-ratio:3/4;cursor:zoom-in}.galfotos img{width:100%;height:100%;object-fit:cover;display:block}.galfotos button:focus-visible{outline:2px solid var(--au)}
+.galzoom{position:fixed;inset:0;z-index:95;background:#050506;display:grid;place-items:center;padding:56px 12px 12px}.galzoom[hidden]{display:none}.galzoom img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}.galzoom .galx{position:absolute;top:12px;right:12px}
+.galdup.vert{grid-template-columns:auto minmax(0,1fr)}.galdup.vert.um{grid-template-columns:minmax(0,1fr);justify-items:center}.galdup.vert .galsv video{aspect-ratio:9/16;width:auto;height:calc(100vh - 190px);max-width:100%}
+@media(max-width:760px){.galdup{grid-template-columns:minmax(0,1fr)}.galdup.vert .galsv video{height:auto;width:100%;max-height:75vh}.galdup.vert.um .galsv{width:min(100%,420px)}.galfotos{max-height:none;grid-template-columns:repeat(2,minmax(0,1fr))}.galsv video{max-height:60vh}}
+.galbar{height:3px;margin:0 max(4vw,14px) 8px;background:#222;border-radius:3px;overflow:hidden}.galbar i{display:block;height:100%;width:0;background:var(--au)}
+.galsl{position:relative}.galsom{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);min-height:44px;padding:0 16px;border-radius:99px;background:rgba(0,0,0,.75);border:1px solid var(--au);color:#f0d08a}.galpp{min-width:48px;min-height:48px;border-radius:50%;background:#18181a;border:1px solid #555;color:#eee;font-size:14px}.galpp[hidden]{display:none}
+.galbot{display:flex;justify-content:center;align-items:center;gap:14px;padding:12px}.galp,.galn{min-width:48px;min-height:48px;font-size:26px;border-radius:50%;background:#18181a;border:1px solid #555;color:#eee}.galp[hidden],.galn[hidden]{display:none}
+.pf .pfi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}.pf .pfi.roda img{opacity:0;animation:pfx 10s infinite}.pf .pfi.roda img:first-child{opacity:1}@keyframes pfx{0%{opacity:0}6%{opacity:1}50%{opacity:1}56%{opacity:0}100%{opacity:0}}@media (prefers-reduced-motion:reduce){.pf .pfi.roda img{animation:none;opacity:0}.pf .pfi.roda img:first-child{opacity:1}}
+.pf .pv{position:absolute;top:10px;left:10px;font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.7);color:#f0d08a;border:1px solid #6b5420}
+@media(max-width:760px){.pf{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;grid-auto-flow:dense}.pf figure.big{grid-row:span 2}.pf figure.wide{grid-column:auto}.pf figure:nth-child(even):last-child{grid-column:span 2}.pf .pvf{font-size:11px;padding:2px 8px;top:8px;right:8px}}
+</style>
+<section class="band" id="portfolio" style="background:#0f0f10;border-top:1px solid var(--ln)"><div class="wrap">
+  <h2 class="sec-h">Portfólio</h2>
+  <p class="mut">Casamentos, pré-wedding, aniversários e 15 anos, empresas e conteúdo para redes, por terra e pelo ar.</p>
+  <div class="pf" id="pf"></div>
+</div></section>
+
+<style>
+.sv{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.sv article{flex:1 1 300px;min-width:0;background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:20px}
+.sv h3{font-size:18px;color:var(--au2);margin-bottom:6px}.sv p{margin:0;color:#d8d3c8;font-size:15px}
+@media(max-width:560px){.sv article{flex-basis:100%}}
+</style>
+<section class="band" id="servicos"><div class="wrap">
+  <h2 class="sec-h">Serviços e soluções audiovisuais</h2>
+  <div class="sv">
+    <article data-trk="sv-social"><h3>Filmmaker</h3><p>Captação e edição de vídeo do seu evento ou da sua marca: o vídeo principal e os vídeos para redes, site e campanhas.</p></article>
+    <article data-trk="sv-reels"><h3>Story Maker</h3><p>Um profissional só para os stories e reels: registra, edita e entrega durante o evento, para publicar enquanto ele acontece.</p></article>
+    <article data-trk="sv-foto"><h3>Cobertura fotográfica</h3><p>Fotógrafos para cerimônias, festas e eventos corporativos, com galeria online tratada.</p></article>
+    <article data-trk="sv-drone"><h3>Drone</h3><p>Imagens aéreas do local e dos momentos ao ar livre.</p></article>
+    <article data-trk="sv-prewedding"><h3>Pré-wedding</h3><p>Ensaio do casal antes do casamento, em foto e vídeo, para o save the date, o telão da festa e as redes.</p></article>
+    <article data-trk="sv-sde"><h3>Same Day Edit</h3><p>Para emocionar na festa: resumo de 45 segundos a 1min30 com trilha, editado durante o evento e exibido no telão antes da festa acabar.</p></article>
+    <article data-trk="sv-album"><h3>Álbuns e impressos</h3><p>Álbum impresso com 20 fotos selecionadas por você mesmo.</p></article>
+    <article data-trk="sv-marca"><h3>Fotos de posicionamento de marca</h3><p>Retratos, equipe, espaço e produto para site, redes e imprensa.</p></article>
+    <article data-trk="sv-inst"><h3>Vídeo institucional</h3><p>A história e a cultura da empresa contadas em vídeo.</p></article>
+  </div>
+</div></section>
+
+<style>
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.pk article{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:22px}
+.pk article.hl{border-color:var(--au);background:linear-gradient(180deg,#1d1810,var(--pn))}
+.pk h3{font-size:20px;color:var(--au2)}.pk .pr{font-size:28px;font-weight:700;margin:8px 0}.pk ul{padding-left:18px;margin:8px 0 0;color:#d8d3c8}
+.cond{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.cond div{border:1px solid var(--ln);border-radius:12px;padding:14px;background:#0f0f10}.cond b{display:block;color:var(--au2)}
+@media(max-width:760px){.pk,.cond{grid-template-columns:1fr}}
+</style>
+<section class="band" id="pacotes" style="background:#0f0f10;border-block:1px solid var(--ln)"><div class="wrap">
+  <h2 class="sec-h">Pacotes</h2>
+  <span class="prov">Valores demonstrativos: a tabela comercial definitiva ainda será publicada.</span>
+  <h3 style="font-size:18px;color:var(--au2);margin-top:20px">Eventos</h3>
+  <div class="pk" id="pkList" style="margin-top:10px"></div>
+  <h3 style="font-size:18px;color:var(--au2);margin-top:26px">Empresas e marcas</h3>
+  <div class="pk" id="pkList2" style="margin-top:10px"></div>
+</div></section>
+
+<style>
+.q{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+fieldset{border:1px solid var(--ln);border-radius:16px;padding:18px;margin:18px 0 0;background:var(--pn)}
+legend{font-family:Cinzel,serif;color:var(--au2);padding:0 8px;font-size:17px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt{position:relative;display:block;border:1px solid var(--ln);border-radius:12px;padding:12px;cursor:pointer;background:#0e0e10}
+.opt input{position:absolute;opacity:0}.opt:has(input:checked){border-color:var(--au);background:#1d1810}.opt:has(input:focus-visible){outline:2px solid var(--au)}
+.opt b{display:block}.opt span{font-size:13px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{min-height:38px;font-size:14px}
+.step{display:flex;align-items:center;gap:10px}.step b{min-width:3ch;text-align:center;font-size:20px}
+.warn{margin-top:8px;padding:10px 12px;border-radius:10px;background:#2b1712;border:1px solid #6b3426;color:#f0b4a5;font-size:14px}
+#dsRes{margin-top:16px}#dsRes h4{margin:0;font-family:Cinzel,serif;color:var(--au2);font-size:16px}#dsRes .lines li span:first-child{flex:0 1 auto}#dsRes .lines li span:last-child{text-align:right;white-space:normal;flex:0 1 62%;min-width:0}#dsRes details{margin:12px 0}#dsRes summary{cursor:pointer;color:var(--au2);min-height:32px}#dsRes p{margin:8px 0 0}
+.dstot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--au);border-radius:12px;background:#1d1810}.dstot b{font-size:22px;color:var(--au2);text-align:right}.dsav{color:#f0d08a;margin:10px 0 0}
+.sum{position:sticky;top:76px;background:linear-gradient(180deg,#1b160d,#121214 40%);border:1px solid var(--au);border-radius:18px;padding:22px}
+.tot{font-family:Cinzel,serif;font-size:clamp(36px,5vw,52px);color:var(--au2);margin:6px 0 2px}
+.lines{list-style:none;padding:0;margin:14px 0;border-top:1px solid var(--ln)}.lines li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:15px}
+@media(max-width:860px){.q{grid-template-columns:1fr}.sum{position:static}.opts{grid-template-columns:1fr}}
+</style>
+<section class="band" id="orcamento"><div class="wrap q">
+  <form id="qf" autocomplete="on" novalidate>
+    <h2 class="sec-h">Orçamento inteligente</h2>
+    <p class="mut">O valor estimado atualiza a cada escolha. Ao enviar, sua solicitação chega à nossa equipe com tudo preenchido.</p>
+    <div class="opts" id="segOpts" role="radiogroup" aria-label="Para que é o orçamento" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px"><label class="opt"><input type="radio" name="seg" value="evento" checked><b>Para um evento</b><span>Casamento, 15 anos, festa, corporativo</span></label><label class="opt"><input type="radio" name="seg" value="empresa"><b>Para minha empresa</b><span>Marca, Reels e Stories, institucional</span></label></div>
+    <fieldset><legend id="lgEv">Seu evento</legend><div class="g2">
+      <label class="f">Seu nome<input id="nome" required placeholder="Ex.: Mariana Souza"></label>
+      <label class="f">WhatsApp<input id="fone" inputmode="tel" required placeholder="(11) 9 0000-0000"></label>
+      <label class="f">E-mail (opcional)<input id="email" type="email" placeholder="voce@email.com"></label>
+      <div id="empFields" hidden style="grid-column:1/-1"><div class="g2">
+        <label class="f">Nome da empresa<input id="empresa" placeholder="Ex.: Café Aurora"></label>
+        <label class="f">Porte<select id="porte"></select></label>
+        <label class="f">Instagram ou site<input id="insta" placeholder="@suamarca"></label>
+        <label class="f">Frequência<select id="freq"></select></label>
+      </div></div>
+      <label class="f"><span id="tipoLb">Tipo de evento</span><select id="tipo"></select></label>
+      <label class="f"><span id="dataLb">Data</span><input id="data" type="date" required></label>
+      <label class="f">Início<input id="hora" type="time" value="19:00"></label>
+      <label class="f" id="convWrap">Número de convidados<select id="conv"></select></label>
+      <label class="f" style="grid-column:1/-1"><span id="localLb">Nome do local (opcional)</span><input id="local" placeholder="Ex.: Espaço Villa"></label>
+    </div></fieldset>
+    <fieldset id="dsBox"><legend>Calcule seu deslocamento</legend>
+      <p class="small mut" style="margin:0 0 12px">Informe o endereço do evento para ver distância, pedágios e valor antes de enviar. Em Indaiatuba, o deslocamento é incluso.</p>
+      <div class="g2">
+        <label class="f">CEP do evento<input id="evCep" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="00000-000"><span id="cepMsg" role="status" style="display:block;font-size:13px;color:#f0d08a;margin-top:4px"></span></label>
+        <label class="f">Endereço<input id="evRua" maxlength="120" autocomplete="off" placeholder="Rua, avenida ou estrada"></label>
+        <label class="f">Número<input id="evNum" maxlength="12" autocomplete="off" placeholder="Ex.: 120 ou s/n"></label>
+        <label class="f">Complemento (opcional)<input id="evCompl" maxlength="80" autocomplete="off"></label>
+        <label class="f">Cidade<input id="evCidade" maxlength="60" autocomplete="off" placeholder="Ex.: Campinas"></label>
+        <label class="f">Estado<select id="evUf"></select></label>
+      </div>
+      <button type="button" class="ghost" id="dsCalc" style="margin-top:14px;min-height:46px;width:100%;border-radius:10px">Calcular deslocamento</button>
+      <p class="small dsav" id="dsMsg" role="status" hidden></p>
+      <div id="dsRes" aria-live="polite" hidden></div>
+    </fieldset>
+    <fieldset><legend>Cobertura</legend><div class="opts" id="pkOpts"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap">
+        <div><b id="horasLb">Horas de cobertura</b><div class="small mut" id="hxInfo"></div></div>
+        <div class="step"><button type="button" id="hMin" aria-label="Menos uma hora">−</button><b id="hV">4</b><button type="button" id="hMax" aria-label="Mais uma hora">+</button></div>
+      </div></fieldset>
+    <fieldset><legend>Extras</legend><div class="opts" id="adOpts"></div></fieldset>
+  </form>
+  <aside class="sum" aria-live="polite">
+    <h3 style="font-size:18px;color:var(--au2)">Valor estimado</h3>
+    <div class="tot num" id="tot">R$ 0</div><div class="small mut" id="totSub"></div>
+    <ul class="lines" id="lines"></ul>
+    <p class="small" id="empNota" hidden style="color:#f0d08a;margin:10px 0 0"></p>
+    <label class="lgpd"><input type="checkbox" id="lgpd1"> <span>Li o <button type="button" class="lnkp" data-priv>aviso de privacidade</button> e concordo que a Vértice use meus dados para responder a este pedido.</span></label>
+    <button class="gold" id="enviar" style="width:100%;margin-top:14px;min-height:52px">Enviar pedido de orçamento</button>
+    <p class="small mut" id="msg" style="margin:10px 0 0">Estimativa com valores demonstrativos. O valor final é confirmado na proposta.</p>
+  </aside>
+</div></section>
+
+<style>
+.avg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);margin-top:22px;align-items:start}
+.avr{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:20px}
+.avm{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.avm b{font-family:Cinzel,serif;font-size:48px;line-height:1;color:var(--au2)}
+.st{color:var(--au2);letter-spacing:2px;font-size:20px}.st i{font-style:normal;color:#4a4232}
+.avb{display:grid;gap:6px;margin-top:14px}.avb div{display:grid;grid-template-columns:3.2em minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:13px;color:var(--mut)}.avb span{height:8px;border-radius:4px;background:#0e0e10;overflow:hidden}.avb span i{display:block;height:100%;background:linear-gradient(90deg,var(--au),var(--au2))}
+.avf{margin-top:16px;display:grid;gap:12px}.avf fieldset{border:0;margin:0;padding:0}.avf legend{font-size:14px;color:var(--mut);margin-bottom:4px}
+.pick{display:flex;gap:4px}.pick button{width:48px;height:48px;border-radius:10px;background:#0e0e10;border:1px solid var(--ln);color:#4a4232;font-size:26px;line-height:1;cursor:pointer}.pick button.on{color:var(--au2);border-color:#6b5420}
+.avl{display:grid;gap:12px}.avc{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:16px}
+.avc header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}.avc header b{color:var(--ink)}.avc p{margin:8px 0 0;color:#d8d3c8}
+.avc .rp{margin-top:12px;padding:10px 12px;border-left:2px solid var(--au);background:#1b160d;border-radius:0 10px 10px 0;font-size:14px;color:#e8e2d6}.avc .rp b{display:block;color:var(--au2);font-size:13px;margin-bottom:2px}
+@media(max-width:860px){.avg{grid-template-columns:1fr}}
+</style>
+<section class="band" id="avaliacoes" style="background:#0f0f10;border-top:1px solid var(--ln)"><div class="wrap">
+  <h2 class="sec-h">O que dizem os <em>nossos clientes</em></h2>
+  <div class="avg">
+    <div class="avr">
+      <div class="avm"><b id="avMedia">—</b><div><div class="st" id="avSt" aria-hidden="true"></div><div class="small mut" id="avTot">Carregando avaliações…</div></div></div>
+      <div class="avb" id="avBar"></div>
+      <form class="avf" id="avForm" novalidate>
+        <h3 style="margin:8px 0 0;font-size:18px">Deixe a sua avaliação</h3>
+        <fieldset><legend>Sua nota</legend><div class="pick" id="avPick" role="radiogroup" aria-label="Nota de 1 a 5 estrelas"></div></fieldset>
+        <label class="f">Seu nome<input id="avNome" autocomplete="name" maxlength="60"></label>
+        <label class="f">Serviço contratado<select id="avServ"><option value="">Escolha (opcional)</option><option>Casamento</option><option>15 anos</option><option>Aniversário / festa</option><option>Ensaio / pré-wedding</option><option>Evento corporativo</option><option>Conteúdo para empresa</option><option>Drone</option><option>Outro</option></select></label>
+        <label class="f">Conte como foi<textarea id="avTxt" maxlength="800" placeholder="O que você achou do atendimento, das fotos e dos vídeos?"></textarea></label>
+        <label class="f">WhatsApp (opcional, não aparece no site)<input id="avFone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 99999-9999"></label>
+        <p class="small mut" style="margin:0">Seu primeiro nome, a nota e o comentário ficam visíveis para outros visitantes.</p>
+        <button class="gold" type="submit" style="min-height:48px;border-radius:10px">Enviar avaliação</button>
+        <p class="small" id="avMsg" role="status" style="margin:0"></p>
+      </form>
+    </div>
+    <div><div class="avl" id="avLista"></div><button class="ghost" id="avMais" type="button" hidden style="margin-top:12px;min-height:44px;border-radius:10px;padding:0 18px">Ver mais avaliações</button></div>
+  </div>
+</div></section>
+
+<style>.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}@media(max-width:860px){.ct{grid-template-columns:1fr}}</style>
+<section class="band" id="contato"><div class="wrap ct">
+  <div>
+    <h2 class="sec-h">Vamos conversar sobre o seu evento ou a sua marca</h2>
+    <p class="lead" style="color:#d8d3c8">Conte o que você precisa e para quando. A equipe responde com disponibilidade e uma proposta.</p>
+    <p class="mut small" id="canais">WhatsApp, Instagram e e-mail oficiais: <span class="prov">a confirmar</span></p>
+  </div>
+  <form id="cf" novalidate style="background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:18px;display:grid;gap:12px">
+    <label class="f">Nome<input id="cNome" required></label>
+    <label class="f">WhatsApp<input id="cFone" inputmode="tel" required></label>
+    <label class="f">Assunto<select id="cAss"><option>Tirar uma dúvida</option><option>Verificar disponibilidade de data</option><option>Conteúdo para minha empresa</option><option>Quero algo diferente dos pacotes</option><option>Outro</option></select></label>
+    <label class="f">Data do evento (se já tiver)<input id="cData" type="date"></label>
+    <label class="f">Mensagem<textarea id="cMsg" placeholder="Tipo de evento, data, cidade..."></textarea></label>
+    <label class="lgpd"><input type="checkbox" id="lgpd2"> <span>Li o <button type="button" class="lnkp" data-priv>aviso de privacidade</button> e concordo que a Vértice use meus dados para responder a esta mensagem.</span></label>
+    <button class="gold">Enviar mensagem</button>
+    <p class="small mut" id="cMsgOk" style="margin:0"></p>
+  </form>
+</div></section>
+
+<footer class="band" style="border-top:1px solid var(--ln)"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+  <span class="brand"><img class="logo" src="img/vertice-emblema.png" alt="" width="45" height="40">Vértice Audiovisual</span>
+  <span class="mut small">Fotografia, audiovisual e drone para eventos e marcas · <button type="button" class="lnkp" data-priv>Aviso de privacidade</button> · Versão 23/12/2026, 23h25</span>
+</div></footer>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none;place-items:center;padding:12px}.modal.on{display:grid}
+.box{width:min(760px,100%);background:var(--pn);border:1px solid var(--au);border-radius:18px;padding:20px;max-height:92vh;overflow:auto}
+.box h3{color:var(--au2);font-size:20px;margin-bottom:10px}
+.box .acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:flex-end}
+pre.code{white-space:pre-wrap;word-break:break-all;background:#0e0e10;border:1px solid var(--ln);border-radius:10px;padding:10px;font-size:12px;max-height:160px;overflow:auto}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:80;background:var(--pn3);border:1px solid var(--au);border-radius:12px;padding:12px 16px;display:none;max-width:90vw}.toast.on{display:block}
+</style>
+<div class="modal" id="mod" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="box"><h3 id="mT"></h3><div id="mB"></div><div class="acts" id="mA"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<style>
+.lgpd{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13px;color:#d8d3c8;line-height:1.45;cursor:pointer}
+.lgpd input{width:20px;height:20px;flex:0 0 auto;margin-top:1px;accent-color:#c9a54c}
+.lnkp{background:none;border:0;padding:0;min-height:0;color:var(--au2);text-decoration:underline;font:inherit;cursor:pointer}
+.fone-err{color:#f0b4a5;font-size:13px;margin-top:4px}
+.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:640px;margin:auto;background:var(--pn);border:1px solid var(--au);border-radius:14px;padding:14px 16px;display:none;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}.ck.on{display:flex}.ck p{margin:0;flex:1 1 260px}
+</style>
+<div class="ck" id="ck" role="dialog" aria-label="Cookies de medição"><p>Usamos cookies de medição (Google Analytics) para entender quais conteúdos interessam mais. <button type="button" class="lnkp" data-priv>Saiba mais</button></p><button type="button" id="ckNao">Recusar</button><button type="button" class="gold" id="ckSim">Aceitar</button></div>
+
+
+<script src="js/tabela-site.js"></script>
+<script src="js/nucleo-site.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
