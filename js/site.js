@@ -282,7 +282,7 @@
     render();
   }
 
-  /* ---------- deslocamento: o cálculo vem do App Script (rotas e pedágios do Google); aqui nada é estimado ---------- */
+  /* ---------- deslocamento: com o App Script ligado, rotas e pedágios do Google; sem ele, estimativa pela distância entre as cidades (js/distancias.js) ---------- */
   const DS = { d: null, seq: 0, espera: false, chave: '', erro: '' };
   const totTxt = v => Number.isInteger(v) ? brl(v) : C.reais(v);
   const UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
@@ -294,6 +294,13 @@
   const ERROS_D = { endereco_nao_encontrado: 'Não encontramos esse endereço no mapa. Confira a rua e o número. Se estiver certo, pode enviar: a equipe confirma o deslocamento.',
     endereco_incompleto: 'Complete rua, número, cidade e estado para calcular.' };
   const semCalculo = (e, motivo) => ({ v: 1, status: 'a_confirmar', motivo, endereco: e, origem: C.DESLOC_PADRAO.cidade + ' – ' + C.DESLOC_PADRAO.uf, consultadoEm: new Date().toISOString(), total: 0 });
+  const KM_INCLUSO = 30, _dist = {}; // km de ida e volta que já estão no custo do pacote
+  const distDe = e => { if (!_dist[e.uf]) _dist[e.uf] = Object.fromEntries(String((window.VDIST || {})[e.uf] || '').split(';').filter(Boolean).map(x => x.split('|'))); return Number(_dist[e.uf][C.normTxt(e.cidade)]) || 0; };
+  function estimar(e) {
+    const km = distDe(e); if (!km) return null;
+    const cobr = Math.max(0, km * 2 - KM_INCLUSO), t = C.DESLOC_PADRAO.tarifaKm, v = C.r2(cobr * t);
+    return { v: 1, status: 'pedagio_a_confirmar', estimado: true, origem: C.DESLOC_PADRAO.cidade + ' – ' + C.DESLOC_PADRAO.uf, tarifaKm: t, consultadoEm: new Date().toISOString(), kmIda: km, kmVolta: km, kmTotal: km * 2, kmInclusos: KM_INCLUSO, kmCobrado: cobr, valorKm: v, pedagios: null, total: v, endereco: e };
+  }
   function pintarDesloc() {
     const d = DS.d, box = $('#dsRes'), msg = $('#dsMsg');
     $('#dsCalc').disabled = DS.espera; $('#dsCalc').textContent = DS.espera ? 'Calculando a rota…' : DESLOC_URL && d && d.status === 'a_confirmar' ? 'Tentar de novo' : 'Calcular deslocamento';
@@ -303,18 +310,19 @@
     box.innerHTML = `<h4>Resumo do deslocamento</h4><ul class="lines">${C.deslocLinhas(d).map(([n, v]) => `<li><span>${esc(n)}</span><span class="num">${esc(v)}</span></li>`).join('')}</ul>
       <div class="dstot"><span>Total adicional</span><b class="num">${esc(C.deslocTotalTxt(d))}</b></div>
       ${d.status === 'incluso' ? `<p class="small mut">Eventos em ${esc(d.origem)} têm deslocamento incluso no pacote.</p>` : ''}
-      ${d.status === 'pedagio_a_confirmar' ? '<p class="small dsav">Esta rota tem pedágio, mas o valor não está disponível agora. A equipe confirma antes de fechar.</p>' : ''}
+      ${d.estimado ? '<p class="small mut">Estimativa pela distância entre as cidades. A equipe confirma o valor final na proposta.</p>' : d.status === 'pedagio_a_confirmar' ? '<p class="small dsav">Esta rota tem pedágio, mas o valor não está disponível agora. A equipe confirma antes de fechar.</p>' : ''}
       ${comp.length ? `<details><summary>Comparar as rotas consultadas</summary>${comp.map(s => `<p class="small mut">${s === 'ida' ? 'Ida' : 'Volta'}</p><ul class="lines">${viaveis(s).map(r => `<li><span>${esc(r.desc)}${r.ref ? ' (referência)' : ''}</span><span class="num">${esc(C.kmTxt(r.km))} · ${esc(String(r.min))} min · pedágio ${r.pedagio == null ? 'a confirmar' : esc(C.reais(r.pedagio))}</span></li>`).join('')}</ul>`).join('')}${d.politica === 'maior' ? '<p class="small mut">O pedágio estimado usa a maior tarifa entre essas rotas em cada sentido. Tarifas de rotas diferentes não são somadas.</p>' : ''}</details>` : ''}
       ${d.validoAte ? `<p class="small mut">Estimativa válida até ${esc(new Date(d.validoAte).toLocaleDateString('pt-BR'))}.</p>` : ''}`;
   }
   async function calcularDesloc(forcar) {
     const e = lerEnd(), k = chaveEnd(e);
-    if (!endOk(e)) { if (forcar) { DS.erro = e.cep && !/^\d{5}-?\d{3}$/.test(e.cep) ? 'CEP inválido. Use 8 números.' : ERROS_D.endereco_incompleto; pintarDesloc(); } return; }
+    if (!DESLOC_URL && !e.cidade) { if (forcar) { DS.erro = 'Informe a cidade do evento.'; pintarDesloc(); } return; }
+    if (DESLOC_URL && !endOk(e)) { if (forcar) { DS.erro = e.cep && !/^\d{5}-?\d{3}$/.test(e.cep) ? 'CEP inválido. Use 8 números.' : ERROS_D.endereco_incompleto; pintarDesloc(); } return; }
     if (!forcar && DS.chave === k) return;
     const n = ++DS.seq; DS.chave = k; DS.erro = ''; DS.d = null;
     if (!DESLOC_URL) {
-      DS.d = naBase(e) ? Object.assign(semCalculo(e, ''), { status: 'incluso', valorKm: 0, pedagios: 0 }) : semCalculo(e, 'Cálculo automático ainda não ligado');
-      if (DS.d.status === 'a_confirmar') DS.erro = 'O cálculo automático não está disponível agora. Você pode enviar o pedido: a equipe confirma o deslocamento e os pedágios antes de fechar.';
+      DS.d = naBase(e) ? Object.assign(semCalculo(e, ''), { status: 'incluso', valorKm: 0, pedagios: 0 }) : estimar(e) || semCalculo(e, 'Cidade fora da tabela de distâncias');
+      if (DS.d.status === 'a_confirmar') DS.erro = 'Não achamos essa cidade a até 400 km de Indaiatuba. Confira o nome e o estado. Se estiver certo, pode enviar: a equipe confirma o deslocamento.';
       pintarDesloc(); render(); return;
     }
     DS.espera = true; pintarDesloc(); render();
@@ -377,6 +385,7 @@
     const servicos = Math.round(L.reduce((a, b) => a + b[1], 0)), d = DS.d;
     if (!d || d.status === 'a_confirmar') L.push(['Deslocamento e pedágios', d ? 'A confirmar' : 'Informe o endereço']);
     else if (d.status === 'incluso') L.push(['Deslocamento', 'Incluso']);
+    else if (d.estimado) L.push(['Deslocamento estimado', d.valorKm ? C.reais(d.valorKm) : 'Incluso']);
     else L.push([`Deslocamento (${C.kmTxt(d.kmTotal)}, ida e volta)`, C.reais(d.valorKm)], ['Pedágios estimados', d.politica === 'absorver' ? 'Inclusos' : d.pedagios == null ? 'A confirmar' : C.reais(d.pedagios)]);
     const tot = C.r2(servicos + C.deslocTotal(d));
     return { L, tot, servicos, t, p, conv: cv ? cv[0] : '', equipe: p.p + mais };
@@ -385,7 +394,7 @@
     const { L, tot } = calc(), S = seg();
     $('#hV').textContent = st.h; $('#hxInfo').textContent = `${BASE_H}h inclusas · cada hora contratada a mais ${brl(S.PK[st.pk].h)} · hora extra pedida no dia do evento ${brl(S.PK[st.pk].x)}`;
     $('#tot').textContent = totTxt(tot);
-    $('#totSub').textContent = (!DS.d || DS.d.status === 'a_confirmar' ? 'Sem o deslocamento. ' : C.deslocPendente(DS.d) ? 'Sem os pedágios. ' : '') + 'Forma de pagamento combinada com a equipe';
+    $('#totSub').textContent = (!DS.d || DS.d.status === 'a_confirmar' ? 'Sem o deslocamento. ' : C.deslocPendente(DS.d) ? (DS.d.estimado ? 'Pedágios, se houver, são confirmados pela equipe. ' : 'Sem os pedágios. ') : '') + 'Forma de pagamento combinada com a equipe';
     $('#lines').innerHTML = L.filter(l => l[1] !== 0).map(([n, v]) => `<li><span>${esc(n)}</span><span class="num">${typeof v === 'string' ? esc(v) : (v < 0 ? '− ' : '') + brl(Math.abs(v))}</span></li>`).join('');
     const cw = $('#convWrap'); if (cw) cw.hidden = !usaConv();
     const nota = $('#empNota');

@@ -42,6 +42,7 @@
     if (a) L.push(['Distância total', kmTxt(a.kmTotal)], ['Valor do deslocamento', reais(a.valorKm)], ['Pedágios', reais(a.pedagios)]);
     else if (d.status === 'incluso') L.push(['Valor do deslocamento', 'Incluso'], ['Pedágios', 'Sem cobrança']);
     else if (d.status === 'a_confirmar') L.push(['Valor do deslocamento', 'A confirmar pela equipe'], ['Pedágios estimados', 'A confirmar pela equipe']);
+    else if (d.estimado) L.push(['Distância estimada', kmTxt(d.kmTotal) + ', ida e volta'], ['Já no pacote', kmTxt(d.kmInclusos)], ['Valor do deslocamento', d.valorKm ? reais(d.valorKm) + ' (' + kmTxt(d.kmCobrado) + ' × ' + reais(d.tarifaKm) + ')' : 'Incluso'], ['Pedágios', 'Se houver, a equipe confirma']);
     else L.push(['Distância total', kmTxt(d.kmTotal) + ' (ida ' + kmTxt(d.kmIda) + ' + volta ' + kmTxt(d.kmVolta) + ')'], ['Tempo estimado', 'ida ' + minTxt(d.minIda) + ' · volta ' + minTxt(d.minVolta)],
       ['Rota de referência', d.rotaIda === d.rotaVolta ? d.rotaIda : 'ida por ' + d.rotaIda + ' · volta por ' + d.rotaVolta], ['Valor do deslocamento', reais(d.valorKm) + ' (' + kmTxt(d.kmTotal) + ' × ' + reais(d.tarifaKm) + ')'],
       ['Pedágios estimados', d.politica === 'absorver' ? 'Inclusos' : d.pedagios == null ? 'A confirmar pela equipe' : d.pedagios ? reais(d.pedagios) : 'Sem pedágio na rota']);
