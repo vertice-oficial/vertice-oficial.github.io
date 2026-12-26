@@ -118,8 +118,8 @@
   const PF_VIDEO = {
     'pf-showreel': { u: 'img/showreel-video.mp4', capa: 'img/showreel-video.jpg', alt: 'Melhores momentos: entrada de noivos sorrindo na igreja, aplaudidos pelos convidados' },
     'pf-marcas': { u: 'img/marcas-video.mp4', capa: 'img/marcas-video.jpg', capaPos: 'center 30%', vertical: true, alt: 'Vídeo vertical para redes de uma marca: apresentador mostrando o produto à beira da piscina, com legendas' },
-    'pf-corporativo': { u: 'img/corporativo-video.mp4', capa: 'img/corporativo-video.jpg', alt: 'Vídeo de evento corporativo: participantes em um evento sobre delivery, com palco e telão' },
-    'pf-drone': { u: 'img/drone-video.mp4', capa: 'img/drone-video.jpg', vertical: true, alt: 'Vídeo de drone em formato vertical: vista aérea de um espaço de eventos com estacionamento, lago e área verde' },
+    'pf-corporativo': { semSom: true, u: 'img/corporativo-video.mp4', capa: 'img/corporativo-video.jpg', alt: 'Vídeo de evento corporativo: participantes em um evento sobre delivery, com palco e telão' },
+    'pf-drone': { semSom: true, u: 'img/drone-video.mp4', capa: 'img/drone-video.jpg', vertical: true, alt: 'Vídeo de drone em formato vertical: vista aérea de um espaço de eventos com estacionamento, lago e área verde' },
     'pf-casamentos': { u: 'img/casamento-video.mp4', capa: 'img/casamento-capa.jpg', poster: 'img/casamento-video.jpg', alt: 'Vídeo de casamento: preparação da noiva, detalhes e o casal no campo ao pôr do sol',
       fotos: [['img/casamento-capa.jpg', 'Noiva sorrindo e mostrando a aliança']] },
     'pf-15anos': { u: 'img/aniversario-video.mp4', capa: 'img/aniversario-video.jpg', alt: 'Vídeo de festa de aniversário: convidados dançando, buffet e show ao vivo',
@@ -139,7 +139,7 @@
     return `<figure class="pc ${v.vertical ? 'v' : 'h'}" data-pk="${k}" style="flex:${(v.vertical ? 9 / 16 : 16 / 9).toFixed(4)} 1 0;aspect-ratio:${v.vertical ? '9/16' : '16/9'}" tabindex="0" role="button" aria-label="Assistir ${t} em tela cheia">
       <div class="pcst" tabindex="-1"><div class="pcsl"><video muted playsinline preload="none" poster="${v.poster || v.capa}" data-src="${v.u}" aria-hidden="true"></video></div>${fs.map(([u, alt]) => `<div class="pcsl pcfo"><img class="bgf" src="${u}" alt="" loading="lazy"><img class="fg" src="${u}" alt="${alt}" loading="lazy"></div>`).join('')}</div>
       ${fs.length ? `<button type="button" class="pcarr ant" aria-label="Anterior">‹</button><button type="button" class="pcarr prx" aria-label="Próximo">›</button>` : ''}
-      <div class="pcbts"><button type="button" class="pcsom" aria-label="Ouvir o som aqui: ${t}"><span class="ic">🔇</span><span class="tx">Ouvir aqui</span></button><button type="button" class="pccheia" aria-label="Abrir ${t} em tela cheia com som"><span class="ic">⛶</span><span class="tx">Tela cheia</span></button></div>
+      <div class="pcbts">${v.semSom ? '' : `<button type="button" class="pcsom" aria-label="Ativar o som: ${t}"><span class="ic">🔇</span><span class="tx">Ativar som</span></button>`}<button type="button" class="pccheia" aria-label="Abrir ${t} em tela cheia com som"><span class="ic">⛶</span><span class="tx">Tela cheia</span></button></div>
       ${fs.length ? `<span class="pcdots" aria-hidden="true">${['v'].concat(fs.map(() => 'f')).map((x, n) => `<i class="${n ? '' : 'on'}"></i>`).join('')}</span>` : ''}
       <figcaption><b>${t}</b><span>${d}${fs.length ? ` · vídeo e ${fs.length} foto${fs.length > 1 ? 's' : ''}` : ''}</span><div class="pcacts">${orc}</div></figcaption>
     </figure>`;
@@ -173,7 +173,7 @@
     const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { const c = e.target; c._vis = e.isIntersecting; if (c._vis) tocar(c); else { clearTimeout(c._t); c.querySelector('video').pause(); } }), { threshold: .35 }) : null;
     cards.forEach(c => io ? io.observe(c) : (c._vis = true, tocar(c)));
     const abrirCard = c => { cards.forEach(o => { clearTimeout(o._t); const ov = o.querySelector('video'); ov.pause(); if (!ov.muted) { ov.muted = true; rotSom(o, false); } }); track('clique', c.dataset.pk); pfAbrir(c.dataset.pk, () => cards.forEach(o => tocar(o))); };
-    const rotSom = (c, on) => { const b = c.querySelector('.pcsom'); if (!b) return; b.querySelector('.ic').textContent = on ? '🔊' : '🔇'; b.querySelector('.tx').textContent = on ? 'Som ligado' : 'Ouvir aqui'; c.classList.toggle('som', on); };
+    const rotSom = (c, on) => { const b = c.querySelector('.pcsom'); if (!b) return; b.querySelector('.ic').textContent = on ? '🔊' : '🔇'; b.querySelector('.tx').textContent = on ? 'Som ligado' : 'Ativar som'; c.classList.toggle('som', on); };
     function somAqui(c) {
       const v = c.querySelector('video'), ligar = v.muted;
       cards.forEach(o => { if (o !== c) { const ov = o.querySelector('video'); if (!ov.muted) { ov.muted = true; rotSom(o, false); } } });
