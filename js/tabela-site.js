@@ -2,7 +2,7 @@
    Para mudar o site sem mexer no código, troque só este arquivo. */
 (typeof window !== "undefined" ? window : globalThis).VTAB = {
  "horasBase": 4,
- "domingoPct": 10,
+ "domingoPct": 0,
  "faixas": {
   "noiteIni": 18,
   "noitePct": 15,
@@ -14,32 +14,32 @@
  "pk": {
   "ev-foto": {
    "n": "Fotografia",
-   "base": 1200,
-   "x": 260,
+   "base": 2570,
+   "x": 642.5,
    "it": [
     "1 fotógrafo",
     "40 fotos tratadas",
     "Galeria online"
    ],
    "p": 1,
-   "h": 150
+   "h": 642.5
   },
   "ev-filme": {
    "n": "Filmmaker",
-   "base": 1800,
-   "x": 360,
+   "base": 2570,
+   "x": 642.5,
    "it": [
     "1 filmmaker",
     "1 vídeo principal de 3 a 5 min",
     "Trend e depoimentos"
    ],
    "p": 1,
-   "h": 150
+   "h": 642.5
   },
   "ev-combo": {
    "n": "Foto + Vídeo",
    "base": 2700,
-   "x": 540,
+   "x": 675,
    "it": [
     "1 fotógrafo + 1 filmmaker",
     "40 fotos tratadas",
@@ -48,36 +48,36 @@
     "Trend e depoimentos"
    ],
    "p": 2,
-   "h": 300
+   "h": 675
   },
   "em-marca": {
    "n": "Ensaio de marca",
-   "base": 1400,
-   "x": 280,
+   "base": 2570,
+   "x": 642.5,
    "it": [
     "Fotógrafo com direção de cena",
     "Equipe, ambiente e produto",
     "20 fotos tratadas para site e redes"
    ],
    "p": 1,
-   "h": 150
+   "h": 642.5
   },
   "em-social": {
    "n": "Reels e Stories",
-   "base": 1600,
-   "x": 320,
+   "base": 2570,
+   "x": 642.5,
    "it": [
     "Filmmaker com captação vertical 9:16",
     "4 Reels editados",
     "6 Stories do dia da gravação"
    ],
    "p": 1,
-   "h": 150
+   "h": 642.5
   },
   "em-full": {
    "n": "Marca completa",
    "base": 2700,
-   "x": 540,
+   "x": 675,
    "it": [
     "Fotógrafo + filmmaker na mesma diária",
     "Direção de cena: equipe, ambiente e produto",
@@ -87,7 +87,7 @@
     "6 Stories do dia da gravação"
    ],
    "p": 2,
-   "h": 300
+   "h": 675
   }
  },
  "ad": {
@@ -213,28 +213,28 @@
   ],
   [
    "51 a 100",
-   10,
-   0
+   0,
+   1
   ],
   [
    "101 a 200",
-   20,
-   0
+   0,
+   2
   ],
   [
    "201 a 300",
-   35,
-   0
+   0,
+   3
   ],
   [
    "301 a 500",
-   50,
-   0
+   0,
+   4
   ],
   [
    "Mais de 500",
-   70,
-   0
+   0,
+   5
   ]
  ],
  "canais": {
@@ -247,7 +247,7 @@
   "gaId": ""
  },
  "time": {
-  "base": 600,
-  "hora": 150
+  "base": 1100,
+  "hora": 275
  }
 };

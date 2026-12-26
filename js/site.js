@@ -537,6 +537,8 @@
     const nome = $('#nome').value.trim(), emp = st.seg === 'empresa';
     if (!nome) { $('#msg').textContent = 'Preencha seu nome.'; $('#nome').focus(); return; }
     const fone = telValido($('#fone')); if (!fone) { $('#msg').textContent = 'Confira o seu WhatsApp: ' + telErro($('#fone').value); return; }
+    if (!$('#data').value) { $('#msg').textContent = 'Informe a data do evento. Se ainda não tem certeza, coloque a mais provável.'; $('#data').focus(); return; }
+    if (!$('#evCidade').value.trim()) { $('#msg').textContent = 'Informe a cidade, em Calcule seu deslocamento.'; $('#evCidade').focus(); return; }
     if (!consentiu('lgpd1')) { $('#msg').textContent = 'Para enviar, marque que leu o aviso de privacidade.'; $('#lgpd1').focus(); return; }
     if (DS.espera) { $('#msg').textContent = 'Estamos calculando o deslocamento. Aguarde alguns segundos para ver o total antes de enviar.'; return; }
     const { tot, servicos, t, p, conv, equipe } = calc(), S = seg(), end = lerEnd(), jan = janelaWhats();
@@ -620,6 +622,8 @@
     $('#avForm').reset(); AV.nota = 0; avPick(); msg.textContent = 'Obrigado! Sua avaliação já está publicada.';
     try { track('avaliacao', String(a.nota)); } catch (e2) {}
   });
-  avPick(); avDesenhar(); avCarregar();
+  // sem a planilha de avaliações ligada, a seção não aparece: o formulário não teria para onde enviar
+  if (!AVAL_URL) { $('#avaliacoes').hidden = true; document.querySelectorAll('a[href="#avaliacoes"]').forEach(a => { a.hidden = true; a.style.display = 'none'; }); }
+  else { avPick(); avDesenhar(); avCarregar(); }
   window.VSite = { resumoTexto };
 }
