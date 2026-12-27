@@ -567,7 +567,8 @@
   });
 
   /* ---------- avaliações dos clientes ---------- */
-  // Cada avaliação vai para a planilha de pedidos, com origem "Site — avaliação". No site só aparecem as aprovadas, que ficam em js/avaliacoes.js.
+  // Com avaliacoesUrl preenchido em js/tabela-site.js, a avaliação vai para a planilha própria e aparece no site na hora.
+  // Sem ele, vai para a planilha de pedidos, com origem "Site — avaliação", e o site mostra só o que está em js/avaliacoes.js.
   // Aqui no Claude, quem está logado na equipe grava e lê direto no banco do CRM.
   const AVAL_URL = CN.avaliacoesUrl;
   const AV_COL = 'com/main/avaliacoes', AV_PAG = 6;
@@ -606,6 +607,7 @@
         ${resp ? `<div class="rp"><b>Resposta da Vértice</b>${esc(resp)}</div>` : ''}</article>`;
     }).join('') : `<div class="avc"><p style="margin:0">${AV.pronto ? 'Ainda não há avaliações publicadas.' : 'Carregando…'}</p></div>`;
     $('#avMais').hidden = n <= AV.mostra;
+    document.querySelectorAll('.avm, #avBar').forEach(x => { x.style.display = n ? '' : 'none'; }); // sem nota média enquanto não há avaliação
   }
   function avPick() {
     $('#avPick').innerHTML = [1, 2, 3, 4, 5].map(k => `<button type="button" role="radio" aria-checked="${AV.nota === k}" aria-label="${k} estrela${k > 1 ? 's' : ''}" data-n="${k}" class="${k <= AV.nota ? 'on' : ''}">★</button>`).join('');
@@ -623,15 +625,16 @@
     const bt = e.submitter || $('#avForm button[type=submit]'); bt.disabled = true; msg.textContent = 'Enviando…';
     let ok = false;
     try {
-      const r = await (await fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ recebidoEm: a.em, pedido: C.novoPedido(a.em), origem: 'Site — avaliação', segmento: 'Avaliação', nome: a.nome, whatsapp: a.fone || 'não informado', tipo: a.servico, mensagem: `Nota ${a.nota} de 5. ${a.texto}`.trim(), consentimento: 'Sim · ' + a.em, codigoCRM: 'AVALIACAO' }) })).json();
-      ok = !!(r && r.ok);
+      if (AVAL_URL) { const r = await (await fetch(AVAL_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(a) })).json(); ok = !!(r && r.ok); }
+      else { const r = await (await fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ recebidoEm: a.em, pedido: C.novoPedido(a.em), origem: 'Site — avaliação', segmento: 'Avaliação', nome: a.nome, whatsapp: a.fone || 'não informado', tipo: a.servico, mensagem: `Nota ${a.nota} de 5. ${a.texto}`.trim(), consentimento: 'Sim · ' + a.em, codigoCRM: 'AVALIACAO' }) })).json();
+      ok = !!(r && r.ok); }
     } catch (err) { ok = false; }
     bt.disabled = false;
     if (!ok) { msg.textContent = 'Não foi possível enviar agora. Tente de novo em instantes.'; return; }
-    $('#avForm').reset(); AV.nota = 0; avPick(); msg.textContent = 'Obrigado! Recebemos a sua avaliação. Ela aparece aqui depois que a equipe aprovar.';
+    if (AVAL_URL) { AV.lista.unshift(Object.assign({}, a)); AV.mostra = Math.max(AV.mostra, AV_PAG); avDesenhar(); }
+    $('#avForm').reset(); AV.nota = 0; avPick(); msg.textContent = AVAL_URL ? 'Obrigado! Sua avaliação já está publicada.' : 'Obrigado! Recebemos a sua avaliação. Em breve ela aparece aqui.';
     try { track('avaliacao', String(a.nota)); } catch (e2) {}
   });
   avPick(); avDesenhar(); avCarregar();
-  if (!(window.VAVAL || []).length) document.querySelectorAll('.avm, #avBar').forEach(x => { x.style.display = 'none'; }); // sem nota média enquanto não há avaliação aprovada
   window.VSite = { resumoTexto };
 }
