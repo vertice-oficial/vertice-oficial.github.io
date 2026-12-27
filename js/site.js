@@ -567,7 +567,7 @@
   });
 
   /* ---------- avaliações dos clientes ---------- */
-  // No GitHub Pages: cole aqui a URL do App Script de avaliações (veja google-sheets/avaliacoes-apps-script.txt).
+  // Cada avaliação vai para a planilha de pedidos, com origem "Site — avaliação". No site só aparecem as aprovadas, que ficam em js/avaliacoes.js.
   // Aqui no Claude, quem está logado na equipe grava e lê direto no banco do CRM.
   const AVAL_URL = CN.avaliacoesUrl;
   const AV_COL = 'com/main/avaliacoes', AV_PAG = 6;
@@ -587,6 +587,7 @@
     let ls = [];
     try {
       if (AVAL_URL) { const r = await fetch(AVAL_URL); const j = await r.json(); ls = Array.isArray(j) ? j : (j.avaliacoes || []); }
+      else if (window.VAVAL) ls = window.VAVAL;
       else { const d = await avBanco(); if (d) { const q = await d.collection(AV_COL).get(); ls = q.docs.map(x => Object.assign({ id: x.id }, x.data())); } }
     } catch (e) { ls = []; }
     AV.lista = ls.filter(a => !a.oculta && Number(a.nota) >= 1 && Number(a.nota) <= 5).sort((a, b) => String(b.em || '').localeCompare(String(a.em || '')));
@@ -622,17 +623,15 @@
     const bt = e.submitter || $('#avForm button[type=submit]'); bt.disabled = true; msg.textContent = 'Enviando…';
     let ok = false;
     try {
-      if (AVAL_URL) { await fetch(AVAL_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(a) }); ok = true; }
-      else { const d = await avBanco(); if (d) { await d.collection(AV_COL).doc().set(a); ok = true; } }
+      const r = await (await fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ recebidoEm: a.em, pedido: C.novoPedido(a.em), origem: 'Site — avaliação', segmento: 'Avaliação', nome: a.nome, whatsapp: a.fone || 'não informado', tipo: a.servico, mensagem: `Nota ${a.nota} de 5. ${a.texto}`.trim(), consentimento: 'Sim · ' + a.em, codigoCRM: 'AVALIACAO' }) })).json();
+      ok = !!(r && r.ok);
     } catch (err) { ok = false; }
     bt.disabled = false;
     if (!ok) { msg.textContent = 'Não foi possível enviar agora. Tente de novo em instantes.'; return; }
-    AV.lista.unshift(Object.assign({}, a)); AV.mostra = Math.max(AV.mostra, AV_PAG); avDesenhar();
-    $('#avForm').reset(); AV.nota = 0; avPick(); msg.textContent = 'Obrigado! Sua avaliação já está publicada.';
+    $('#avForm').reset(); AV.nota = 0; avPick(); msg.textContent = 'Obrigado! Recebemos a sua avaliação. Ela aparece aqui depois que a equipe aprovar.';
     try { track('avaliacao', String(a.nota)); } catch (e2) {}
   });
-  // sem a planilha de avaliações ligada, a seção não aparece: o formulário não teria para onde enviar
-  if (!AVAL_URL) { $('#avaliacoes').hidden = true; document.querySelectorAll('a[href="#avaliacoes"]').forEach(a => { a.hidden = true; a.style.display = 'none'; }); }
-  else { avPick(); avDesenhar(); avCarregar(); }
+  avPick(); avDesenhar(); avCarregar();
+  if (!(window.VAVAL || []).length) document.querySelectorAll('.avm, #avBar').forEach(x => { x.style.display = 'none'; }); // sem nota média enquanto não há avaliação aprovada
   window.VSite = { resumoTexto };
 }
